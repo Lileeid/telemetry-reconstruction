@@ -15,40 +15,6 @@ Observed telemetry → reconstructed causal graph → comparison with ground tru
 See [docs/research.md](docs/research.md) for the method, and [docs/results.md](docs/results.md)
 for measured results.
 
-## Architecture
-
-```mermaid
-flowchart TB
-    Client([Client])
-
-    subgraph HTTP["HTTP layer"]
-        GW[api-gateway :8080]
-    end
-
-    subgraph Business["Business services"]
-        OS[order-service :8081]
-        PS[payment-service :8082]
-        IS[inventory-service :8083]
-        NS[notification-service :8084]
-    end
-
-    subgraph GroundTruth["Ground truth"]
-        AS[audit-service :8085]
-        PG[(PostgreSQL)]
-    end
-
-    Client -->|HTTP POST /api/orders| GW
-    GW --> OS
-
-    OS -->|orders.created| PS
-    PS -->|payments.completed / payments.failed| IS
-    IS -->|stock.reserved / stock.failed| NS
-
-    OS & PS & IS & NS -->|all business topics| AS
-    AS --> PG
-    OS & PS & IS & NS --> PG
-```
-
 Each service owns its own Postgres schema (`order_service`, `payment_service`,
 `inventory_service`, `notification_service`, `audit_service` — the last on Flyway migrations,
 the rest on `ddl-auto: update`).
@@ -174,28 +140,3 @@ This drives the demo scenarios plus N=1/5/10/25 concurrent runs, collects teleme
 independently via its own Kafka consumer group, and regenerates `docs/results.md` and
 `results/raw/*`.
 
-## Project status
-
-| Component | Status |
-|-----------|--------|
-| Event-driven order saga | Implemented |
-| Business event metadata + Kafka headers | Implemented |
-| audit-service ground truth | Implemented |
-| Docker Compose reproducible stack | Implemented |
-| OpenTelemetry HTTP + Kafka tracing | Implemented |
-| Transactional outbox pattern (all 4 producing services) | Implemented |
-| Correlation Engine (L0/L1/L3 signal ladder, concurrency curve, intra-transaction ambiguity, telemetry-loss sweep) | Implemented |
-| Precision / Recall / F1 / Coverage evaluation | Implemented |
-| Structured JSON logs (ECS format, trace + business ID correlation) | Implemented |
-
-## Experiments
-
-| Scenario | Script | Status |
-|----------|--------|--------|
-| Success path | `./scripts/demo.sh` | Verified |
-| Payment failure (`payment.simulation.mode=failure`) | `./scripts/demo-payment-failure.sh` | Verified |
-| Stock failure (unknown product / insufficient stock) | `./scripts/demo-stock-failure.sh` | Verified |
-| Concurrent transactions (N parallel orders, no cross-contamination) | `./scripts/demo-concurrent.sh` | Verified |
-| Intra-transaction ambiguity (multi-item order → N StockReserved/NotificationSent) | `./scripts/demo-multi-item.sh` | Verified |
-| Reconstruction evaluation vs ground truth | `./scripts/run-evaluation.sh` | Verified — see [docs/results.md](docs/results.md) |
-| Broken trace context | — | Not implemented |
