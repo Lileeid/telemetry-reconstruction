@@ -38,7 +38,7 @@ Spans are collected from Jaeger; OTLP export goes services → OpenTelemetry Col
 |---|---|
 | `collect/` | Pulls observed events from Kafka |
 | `groundtruth/` | Builds the reference causal graph from `audit-service` |
-| `strategy/` | L0/L1/L3 reconstruction strategies + telemetry-loss simulation |
+| `strategy/` | S0/L1/L2/L3 reconstruction strategies + telemetry-loss simulation |
 | `eval/` | Runs strategies against scenarios, computes Coverage/Precision/Recall/F1 |
 | `report/` | Writes `docs/results.md` and `results/raw/*` |
 | `model/` | Shared domain types (observed events, causal graph) |
@@ -51,8 +51,8 @@ Standalone (stack must already be running, scenarios file already populated):
 ./mvnw compile exec:java -Dexec.args="data/scenarios.txt ../docs/results.md ../results/raw"
 ```
 
-Full pipeline (drives every demo scenario, then runs the engine):
+Full pipeline (10 repetitions per family, matching the saved experiment volume):
 
 ```bash
-../scripts/run-evaluation.sh
+REPLICATES=10 ../scripts/run-evaluation.sh
 ```

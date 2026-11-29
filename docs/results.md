@@ -14,9 +14,10 @@ Full per-scenario rows: [results/raw/ladder.md](../results/raw/ladder.md).
 
 | Strategy | Coverage | Precision | Recall | F1 | TP | FP | FN |
 |---|---|---|---|---|---|---|---|
-| S0-temporal-baseline | 100.0% | 48.7% | 34.9% | 40.6% | 345 | 364 | 644 |
-| L1-grouped-temporal | 100.0% | 71.7% | 71.7% | 71.7% | 709 | 280 | 280 |
-| L3-full-signal | 100.0% | 100.0% | 96.9% | 98.4% | 958 | 0 | 31 |
+| S0-temporal-baseline | 100.0% | 38.4% | 35.3% | 36.8% | 607 | 973 | 1113 |
+| L1-grouped-temporal | 100.0% | 91.9% | 91.9% | 91.9% | 1580 | 140 | 140 |
+| L2-async-latency-bounded | 100.0% | 91.9% | 91.9% | 91.9% | 1580 | 140 | 140 |
+| L3-full-signal | 100.0% | 100.0% | 99.4% | 99.7% | 1709 | 0 | 11 |
 
 ## RQ2: intra-transaction ambiguity (multi-item orders, repeated independent trials per item-count level)
 
@@ -26,39 +27,45 @@ Full per-trial rows (ambiguity-n* scenarios): [results/raw/ladder.md](../results
 
 | Level (items) | Strategy | n trials | Mean F1 | Median F1 | StdDev F1 | Min F1 | Max F1 | Mean Precision | Mean Recall |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | S0-temporal-baseline | 20 | 100.0% | 100.0% | 0.0% | 100.0% | 100.0% | 100.0% | 100.0% |
-| 1 | L1-grouped-temporal | 20 | 100.0% | 100.0% | 0.0% | 100.0% | 100.0% | 100.0% | 100.0% |
-| 1 | L3-full-signal | 20 | 100.0% | 100.0% | 0.0% | 100.0% | 100.0% | 100.0% | 100.0% |
-| 2 | S0-temporal-baseline | 20 | 44.4% | 44.4% | 0.0% | 44.4% | 44.4% | 50.0% | 40.0% |
-| 2 | L1-grouped-temporal | 20 | 80.0% | 80.0% | 0.0% | 80.0% | 80.0% | 80.0% | 80.0% |
-| 2 | L3-full-signal | 20 | 99.4% | 100.0% | 2.5% | 88.9% | 100.0% | 100.0% | 99.0% |
-| 3 | S0-temporal-baseline | 20 | 50.0% | 50.0% | 0.0% | 50.0% | 50.0% | 60.0% | 42.9% |
-| 3 | L1-grouped-temporal | 20 | 71.4% | 71.4% | 0.0% | 71.4% | 71.4% | 71.4% | 71.4% |
-| 3 | L3-full-signal | 20 | 98.8% | 100.0% | 4.0% | 83.3% | 100.0% | 100.0% | 97.9% |
-| 5 | S0-temporal-baseline | 20 | 33.3% | 33.3% | 0.0% | 33.3% | 33.3% | 42.9% | 27.3% |
-| 5 | L1-grouped-temporal | 20 | 63.6% | 63.6% | 0.0% | 63.6% | 63.6% | 63.6% | 63.6% |
-| 5 | L3-full-signal | 20 | 96.2% | 100.0% | 5.5% | 84.2% | 100.0% | 100.0% | 93.2% |
-| 8 | S0-temporal-baseline | 20 | 14.8% | 14.8% | 0.0% | 14.8% | 14.8% | 20.0% | 11.8% |
-| 8 | L1-grouped-temporal | 20 | 58.8% | 58.8% | 0.0% | 58.8% | 58.8% | 58.8% | 58.8% |
-| 8 | L3-full-signal | 20 | 98.2% | 100.0% | 4.3% | 82.8% | 100.0% | 100.0% | 96.8% |
+| 1 | S0-temporal-baseline | 10 | 100.0% | 100.0% | 0.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| 1 | L1-grouped-temporal | 10 | 100.0% | 100.0% | 0.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| 1 | L2-async-latency-bounded | 10 | 100.0% | 100.0% | 0.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| 1 | L3-full-signal | 10 | 100.0% | 100.0% | 0.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| 2 | S0-temporal-baseline | 10 | 44.4% | 44.4% | 0.0% | 44.4% | 44.4% | 50.0% | 40.0% |
+| 2 | L1-grouped-temporal | 10 | 80.0% | 80.0% | 0.0% | 80.0% | 80.0% | 80.0% | 80.0% |
+| 2 | L2-async-latency-bounded | 10 | 80.0% | 80.0% | 0.0% | 80.0% | 80.0% | 80.0% | 80.0% |
+| 2 | L3-full-signal | 10 | 100.0% | 100.0% | 0.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| 3 | S0-temporal-baseline | 10 | 50.0% | 50.0% | 0.0% | 50.0% | 50.0% | 60.0% | 42.9% |
+| 3 | L1-grouped-temporal | 10 | 71.4% | 71.4% | 0.0% | 71.4% | 71.4% | 71.4% | 71.4% |
+| 3 | L2-async-latency-bounded | 10 | 71.4% | 71.4% | 0.0% | 71.4% | 71.4% | 71.4% | 71.4% |
+| 3 | L3-full-signal | 10 | 100.0% | 100.0% | 0.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| 5 | S0-temporal-baseline | 10 | 33.3% | 33.3% | 0.0% | 33.3% | 33.3% | 42.9% | 27.3% |
+| 5 | L1-grouped-temporal | 10 | 63.6% | 63.6% | 0.0% | 63.6% | 63.6% | 63.6% | 63.6% |
+| 5 | L2-async-latency-bounded | 10 | 63.6% | 63.6% | 0.0% | 63.6% | 63.6% | 63.6% | 63.6% |
+| 5 | L3-full-signal | 10 | 98.4% | 100.0% | 5.0% | 84.2% | 100.0% | 100.0% | 97.3% |
+| 8 | S0-temporal-baseline | 10 | 14.8% | 14.8% | 0.0% | 14.8% | 14.8% | 20.0% | 11.8% |
+| 8 | L1-grouped-temporal | 10 | 58.8% | 58.8% | 0.0% | 58.8% | 58.8% | 58.8% | 58.8% |
+| 8 | L2-async-latency-bounded | 10 | 58.8% | 58.8% | 0.0% | 58.8% | 58.8% | 58.8% | 58.8% |
+| 8 | L3-full-signal | 10 | 97.6% | 100.0% | 6.7% | 78.6% | 100.0% | 100.0% | 95.9% |
 
 ### L3 vs. L1 paired win rate per level (same trials, both strategies)
 
 | Level (items) | n trials | L3 > L1 | L3 = L1 | L3 < L1 |
 |---|---|---|---|---|
-| 1 | 20 | 0 | 20 | 0 |
-| 2 | 20 | 20 | 0 | 0 |
-| 3 | 20 | 20 | 0 | 0 |
-| 5 | 20 | 20 | 0 | 0 |
-| 8 | 20 | 20 | 0 | 0 |
+| 1 | 10 | 0 | 10 | 0 |
+| 2 | 10 | 10 | 0 | 0 |
+| 3 | 10 | 10 | 0 | 0 |
+| 5 | 10 | 10 | 0 | 0 |
+| 8 | 10 | 10 | 0 | 0 |
 
 ### Overall (ambiguity scenarios only, micro-averaged across every evaluated transaction)
 
 | Strategy | Coverage | Precision | Recall | F1 | TP | FP | FN |
 |---|---|---|---|---|---|---|---|
-| S0-temporal-baseline | 100.0% | 44.8% | 30.2% | 36.1% | 260 | 320 | 600 |
-| L1-grouped-temporal | 100.0% | 67.4% | 67.4% | 67.4% | 580 | 280 | 280 |
-| L3-full-signal | 100.0% | 100.0% | 96.5% | 98.2% | 830 | 0 | 30 |
+| S0-temporal-baseline | 100.0% | 44.8% | 30.2% | 36.1% | 130 | 160 | 300 |
+| L1-grouped-temporal | 100.0% | 67.4% | 67.4% | 67.4% | 290 | 140 | 140 |
+| L2-async-latency-bounded | 100.0% | 67.4% | 67.4% | 67.4% | 290 | 140 | 140 |
+| L3-full-signal | 100.0% | 100.0% | 97.7% | 98.8% | 420 | 0 | 10 |
 
 ## RQ3: robustness to telemetry loss (L3 signal, varying random/structural span loss)
 
@@ -68,11 +75,11 @@ Full per-scenario rows: [results/raw/telemetry-loss.md](../results/raw/telemetry
 
 | Strategy | Coverage | Precision | Recall | F1 | TP | FP | FN |
 |---|---|---|---|---|---|---|---|
-| loss-random-0pct | 100.0% | 100.0% | 100.0% | 100.0% | 33 | 0 | 0 |
-| loss-random-5pct | 100.0% | 100.0% | 81.8% | 90.0% | 27 | 0 | 6 |
-| loss-random-10pct | 100.0% | 100.0% | 72.7% | 84.2% | 24 | 0 | 9 |
-| loss-random-20pct | 100.0% | 100.0% | 54.5% | 70.6% | 18 | 0 | 15 |
-| loss-random-30pct | 100.0% | 100.0% | 36.4% | 53.3% | 12 | 0 | 21 |
-| loss-structural-PaymentCompleted | 100.0% | 100.0% | 66.7% | 80.0% | 22 | 0 | 11 |
-| loss-structural-StockReserved | 100.0% | 100.0% | 66.7% | 80.0% | 22 | 0 | 11 |
+| loss-random-0pct | 100.0% | 100.0% | 100.0% | 100.0% | 330 | 0 | 0 |
+| loss-random-5pct | 100.0% | 100.0% | 90.3% | 94.9% | 298 | 0 | 32 |
+| loss-random-10pct | 100.0% | 100.0% | 81.8% | 90.0% | 270 | 0 | 60 |
+| loss-random-20pct | 100.0% | 100.0% | 64.2% | 78.2% | 212 | 0 | 118 |
+| loss-random-30pct | 100.0% | 100.0% | 49.1% | 65.9% | 162 | 0 | 168 |
+| loss-structural-PaymentCompleted | 100.0% | 100.0% | 66.7% | 80.0% | 220 | 0 | 110 |
+| loss-structural-StockReserved | 100.0% | 100.0% | 66.7% | 80.0% | 220 | 0 | 110 |
 
