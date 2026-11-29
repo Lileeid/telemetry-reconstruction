@@ -1,0 +1,13 @@
+# RQ1(a) - controlled overlap. One YAML per experiment.
+source_file: data/alibaba/raw/2022-shuffled-sample-traces-large.csv.gz
+l2_thresholds_file: results/l2_thresholds.csv
+
+calibration_fraction: 0.5
+calibration_salt: "lab2-phase2"
+
+n_levels: [1, 5, 10, 25, 50, 100]
+repeats: 100
+base_seed: 1000
+
+window_ms: 10000
+s0_delta_ms: 10000

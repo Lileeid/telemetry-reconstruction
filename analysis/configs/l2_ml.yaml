@@ -1,0 +1,6 @@
+# L2-ML. One YAML per experiment.
+source_file: data/alibaba/raw/2022-shuffled-sample-traces-large.csv.gz
+l2_thresholds_file: results/l2_thresholds.csv
+
+n_splits: 5
+seed: 3000

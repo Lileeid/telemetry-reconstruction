@@ -1,0 +1,9 @@
+# EDA config for the Phase 2 EDA step. One YAML per experiment.
+source_file: data/alibaba/raw/2022-shuffled-sample-traces-large.csv.gz
+
+concurrency_deltas_ms: [10, 100, 1000, 10000]
+
+# Calibration/test split (rule 4: thresholds - here, the nesting-violation distribution that
+# will inform L2's epsilon in Phase 3).
+calibration_fraction: 0.5
+calibration_salt: "lab2-phase2"

@@ -1,0 +1,11 @@
+# RQ2 - intra-transaction ambiguity. One YAML per experiment.
+source_file: data/alibaba/raw/2022-shuffled-sample-traces-large.csv.gz
+ambiguity_file: results/eda/ambiguity.csv
+l2_thresholds_file: results/l2_thresholds.csv
+
+calibration_fraction: 0.5
+calibration_salt: "lab2-phase2"
+seed: 0
+
+bin_edges: [1, 2, 4, 8]
+bin_labels: ["1", "2", "3-4", "5-8", "9+"]

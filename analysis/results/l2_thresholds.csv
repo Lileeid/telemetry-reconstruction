@@ -1,0 +1,9 @@
+metric,value
+epsilon_ms,218.0
+latency_quantile_ms,241.2499999999991
+epsilon_percentile,99.0
+latency_percentile,99.0
+sync_violating_edges,30886
+async_edges,2356
+source_file,results/eda/nesting_violations.csv
+calibration_edges_total,259633
