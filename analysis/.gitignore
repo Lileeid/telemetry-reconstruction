@@ -1,0 +1,13 @@
+# Raw/converted Alibaba data, fetched by scripts/download_alibaba_sample.sh.
+data/alibaba/raw/
+data/alibaba/parquet/
+
+# Detailed intermediate tables are rebuilt by scripts/report_eda.py.
+results/eda/ambiguity.csv
+results/eda/concurrency.csv
+results/eda/nesting_violations.csv
+results/eda/trace_shape.csv
+
+.venv/
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,10 @@
+# Phase 6 - statistical analysis. One YAML per experiment.
+source_file: data/alibaba/raw/2022-shuffled-sample-traces-large.csv.gz
+l2_thresholds_file: results/l2_thresholds.csv
+ambiguity_file: results/eda/ambiguity.csv
+concurrency_file: results/eda/concurrency.csv
+
+concurrency_delta_ms: 10000
+
+n_splits: 5
+seed: 3000

@@ -6,6 +6,7 @@ import com.example.correlationengine.eval.ExperimentRunner;
 import com.example.correlationengine.groundtruth.AuditClient;
 import com.example.correlationengine.model.ObservedEvent;
 import com.example.correlationengine.report.ReportWriter;
+import com.example.correlationengine.strategy.AsyncLatencyBoundedStrategy;
 import com.example.correlationengine.strategy.GroupedTemporalStrategy;
 import com.example.correlationengine.strategy.ReconstructionStrategy;
 import com.example.correlationengine.strategy.SpanLossSimulator;
@@ -55,12 +56,13 @@ public final class Main {
         List<ReconstructionStrategy> ladderStrategies = List.of(
                 new TemporalBaselineStrategy(),
                 new GroupedTemporalStrategy(),
+                new AsyncLatencyBoundedStrategy(null),
                 new TraceReconstructionStrategy(jaegerClient, ObservedEvent::transactionId, NO_LOSS, "L3-full-signal")
         );
         ExperimentRunner.ExperimentResult ladderResult = runner.run(events, ladderStrategies, scenarios);
 
         List<ExperimentRunner.Scenario> lossScenarios = scenarios.stream()
-                .filter(s -> s.name().equals("success") || s.name().equals("concurrent-n10"))
+                .filter(s -> s.name().startsWith("success") || s.name().startsWith("concurrent-n10"))
                 .toList();
         if (lossScenarios.isEmpty()) {
             lossScenarios = scenarios;
@@ -68,7 +70,8 @@ public final class Main {
         List<ReconstructionStrategy> lossStrategies = buildLossStrategies(jaegerClient, events);
         ExperimentRunner.ExperimentResult lossResult = runner.run(events, lossStrategies, lossScenarios);
 
-        new ReportWriter().write(resultsFile, rawDir, ladderResult, lossResult);
+        ReportWriter reportWriter = new ReportWriter();
+        reportWriter.write(resultsFile, rawDir, ladderResult, lossResult);
         System.out.println("Wrote " + resultsFile + " and raw data under " + rawDir);
 
         for (ExperimentRunner.AggregateResult aggregate : ladderResult.aggregate()) {

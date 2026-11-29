@@ -1,0 +1,8 @@
+metric,value
+source_file,data/alibaba/raw/2022-shuffled-sample-traces-large.csv.gz
+nodes_total,682009
+traces_total,133554
+async_fraction,0.018536412276084335
+equal_timestamp_fraction,0.6339696396968368
+calibration_traces,66349
+test_traces,67205

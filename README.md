@@ -1,6 +1,6 @@
 # Business Transaction Reconstruction in Event-Driven Microservices
 
-Experimental research testbed for studying business transaction reconstruction in event-driven microservices using OpenTelemetry traces, Kafka messages, and application logs. The system implements an order-processing saga with an audit trail used as ground truth for future algorithm evaluation.
+Experimental research testbed for studying business transaction reconstruction in event-driven microservices using OpenTelemetry traces, Kafka messages, and application logs. The system implements an order-processing saga with an audit trail used as ground truth for algorithm evaluation, plus an analysis package for industrial Alibaba traces.
 
 ## Research problem
 
@@ -66,10 +66,10 @@ Per-event payload schemas live with the service that publishes them (linked in t
 
 ## Quick start
 
-Prerequisites: Docker, Docker Compose.
+Prerequisites: Docker and Docker Compose. Demo scripts also use Bash, curl and Python 3.
+Running the Correlation Engine on the host requires JDK 21+; its Maven wrapper downloads Maven and dependencies.
 
 ```bash
-docker compose down -v
 docker compose up --build
 ```
 
@@ -117,14 +117,14 @@ as the **ground truth graph** used to score reconstruction quality. Details:
 
 [`correlation-engine`](correlation-engine/README.md) reconstructs business transactions from
 telemetry alone — without ever reading `causationId` — and scores the result against
-`audit-service`'s ground truth. It evaluates a signal-richness ladder (L0 temporal baseline, L1
-grouped-temporal, L3 full trace signal) against three questions:
+`audit-service`'s ground truth. It evaluates a signal-richness ladder (S0 temporal baseline, L1
+grouped-temporal, L2 async latency bound, L3 full trace signal) against three questions:
 
-| Question | Headline result |
+| Question | Saved result |
 |---|---|
-| RQ1 — does grouping survive concurrency? | L1/L3 (grouped by `transactionId`) stay at 100% F1 up to N=25 concurrent orders; ungrouped L0 collapses to 38.7% F1. |
-| RQ2 — does grouping survive multiple same-type events per transaction? | On multi-item orders, L1's timestamp-only tiebreak degrades to 58.8% mean F1 at 8 items; L3's trace-topology signal stays far ahead at 94.5% mean F1 and never loses to L1 across 100 trials. |
-| RQ3 — does it survive telemetry loss? | L3 degrades gracefully under random span loss (100% → 56.5% F1 at 30% loss) and loses exactly the edges tied to a dropped event type under structural loss. |
+| RQ1 — concurrency | At N=25, mean F1 is 24.7% for S0, 100% for L1/L2 and 99.9% for L3. |
+| RQ2 — repeated event types | At 8 items, mean F1 is 58.8% for L1/L2 and 97.6% for L3 (10 trials per item-count level). |
+| RQ3 — telemetry loss | At 30% random span loss, L3 has 65.9% F1 (seed 42). |
 
 Full methodology: [docs/research.md](docs/research.md).
 Curated results: [docs/results.md](docs/results.md). Raw per-scenario/per-trial data:
@@ -133,10 +133,26 @@ Curated results: [docs/results.md](docs/results.md). Raw per-scenario/per-trial 
 Reproduce it end-to-end (stack must already be running):
 
 ```bash
-./scripts/run-evaluation.sh
+REPLICATES=10 ./scripts/run-evaluation.sh
 ```
 
 This drives the demo scenarios plus N=1/5/10/25 concurrent runs, collects telemetry
 independently via its own Kafka consumer group, and regenerates `docs/results.md` and
 `results/raw/*`.
 
+
+Strategy implementations:
+
+- [Java stand strategies](correlation-engine/src/main/java/com/example/correlationengine/strategy/).
+- [Alibaba strategies](analysis/src/recon/strategies_alibaba.py): Random-compatible, S0 with/without occupancy, L1, L2, L2+inst, L3-strict and L3-fallback.
+- [L2-ML](analysis/src/recon/l2_ml.py) and [feature generation](analysis/src/recon/ml_features.py): LogisticRegression and HistGradientBoostingClassifier.
+
+
+```bash
+make -C analysis reproduce
+```
+
+This creates the Python environment, downloads the sample, regenerates
+intermediate EDA tables, calibrates L2, runs the experiments and rebuilds the overview.
+It replaces saved analysis results with the new run. See [analysis/README.md](analysis/README.md)
+for individual commands, tests and limitations.

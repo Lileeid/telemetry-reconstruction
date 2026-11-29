@@ -1,5 +1,6 @@
 package com.example.correlationengine.model;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -25,6 +26,6 @@ public final class CausalGraph {
     }
 
     public Map<String, String> asMap() {
-        return Map.copyOf(predecessorByEventId);
+        return Collections.unmodifiableMap(new HashMap<>(predecessorByEventId));
     }
 }

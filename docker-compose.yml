@@ -1,5 +1,5 @@
 services:
-  # Zookeeper - координация Kafka брокеров
+  # Zookeeper - coordinates the Kafka brokers
   zookeeper:
     image: confluentinc/cp-zookeeper:7.5.0
     container_name: zookeeper
@@ -63,7 +63,7 @@ services:
     networks:
       - microservices-net
 
-  # Kafka UI - веб-интерфейс для отладки
+  # Kafka UI - web interface for debugging
   kafka-ui:
     image: provectuslabs/kafka-ui:v0.7.2
     container_name: kafka-ui
@@ -79,7 +79,7 @@ services:
     networks:
       - microservices-net
 
-  # PostgreSQL - общая БД для всех микросервисов
+  # PostgreSQL - shared DB for all microservices
   postgres:
     image: postgres:16-alpine
     container_name: microservices-postgres
@@ -101,7 +101,7 @@ services:
     networks:
       - microservices-net
 
-  # API Gateway - единая точка входа
+  # API Gateway - single entry point
   api-gateway:
     build:
       context: ./api-gateway
